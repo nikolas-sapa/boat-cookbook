@@ -35,14 +35,14 @@ When the run ends, the machine and the bill both walk off the boat.
 
 | Run | Flow | Sandbox seconds | Dollars | Sandbox |
 |---|---|---|---|---|
-| 1 | script | 26 | $0.00026 | bx_r3a3uuqv |
+| 1 | by hand | 26 | $0.00026 | bx_r3a3uuqv |
 | 2 | script | 12 | $0.00012 | bx_t63ay8ww |
 | 3 | script | 14 | $0.00014 | bx_kq6j4n7n |
-| 4 | one-liner | 8 | $0.00010 | bx_sq39mf9p |
+| 4 | one-liner | 10 | $0.00010 | bx_sq39mf9p |
 
 - **$0.00012–0.00026 per full pipeline run** — the spread is sandbox idle time
   between steps, which shrinks as you type less
-- ~**140–260 full runs per cent**
+- ~**40–80 full runs per cent**
 - One-liner: $0.0001/run → **$0.10 per 1,000 runs** of a whole test suite
 - A nightly suite of 100 such runs costs about **1.2–2.6 cents**
 

@@ -16,7 +16,7 @@ inside containers cannot do this. Here it takes three commands.
 - A [boat.dev](https://boat.dev) account with the CLI signed in — check with `boat status` (expect `"loginState": "active"`)
 - The `boat` CLI on your `PATH`: `curl -fsSL https://boat.dev/install | sh`
 - Nothing else — Docker 29.7.0 is **already installed in the sandbox**; no
-  `apt install`, no setup script. The only image file you need is the 3-line
+  `apt install`, no setup script. The only image file you need is the three-instruction
   [`Dockerfile`](Dockerfile) and its [`serve.py`](serve.py) in this directory.
 
 ## Prep time
@@ -64,8 +64,8 @@ boat exec <ID> docker version --format "{{.Server.Version}}"
 # 29.7.0
 ```
 
-**2. Build the image.** The Dockerfile is three lines: `python:3.12-alpine`,
-`COPY serve.py`, run it. Cold build, base image pulled from Docker Hub inside
+**2. Build the image.** The Dockerfile is three instructions — `FROM python:3.12-alpine`,
+`COPY serve.py`, and a `CMD` that runs it. Cold build, base image pulled from Docker Hub inside
 the VM:
 
 ```sh

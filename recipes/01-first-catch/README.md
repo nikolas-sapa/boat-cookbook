@@ -32,7 +32,7 @@ Measured on this machine, Standard plan, `default` (4 vCPU / 8 GB) machine, 2027
 Measured live via `boat usage` at the end of the demo run:
 
 - Sandbox driving demo: **$0.00005** for 5 s on a `default` machine (x1 rate) — i.e. `secondsPerDollar: 100000`, one second of a default machine is one millicent
-- The one-shot adds another ~$0.00003 (its sandbox lives ~4 s)
+- The one-shot adds another ~$0.00004 (its sandbox lives ~4 s)
 - **Total for the whole recipe: well under $0.0001.** Delete the sandbox and the meter stops; nothing keeps billing.
 
 ## Steps

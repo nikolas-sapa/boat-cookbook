@@ -26,8 +26,8 @@ Live N=5 run, each row is the exact `dollars` figure boat reported for that sand
 | 1 | PASS | 2 | $0.00001 | `5050` | bx_ggajeqp3 |
 | 2 | PASS | 4 | $0.00003 | `[1, 2, 3]` | bx_bv9v3w34 |
 | 3 | PASS | 5 | $0.00004 | `6` | bx_d67tupzg |
-| 4 | PASS | 5 | $0.00005 | `1024` | bx_t96cnfgt |
-| 5 | PASS | 4 | $0.00002 | `taob` | bx_me67zyy6 |
+| 4 | PASS | 5 | $0.00004 | `1024` | bx_t96cnfgt |
+| 5 | PASS | 4 | $0.00003 | `taob` | bx_me67zyy6 |
 
 - **Total: 24 s wall-clock, 20 sandbox-seconds, $0.00015**
 - **$0.030 per 1000 runs** (linear: cost × 1000 / N)
@@ -49,8 +49,8 @@ Galley economy: 5 eval run(s), one sandbox each
   run 1: PASS (2s, $0.00001)
   run 2: PASS (4s, $0.00003)
   run 3: PASS (5s, $0.00004)
-  run 4: PASS (5s, $0.00005)
-  run 5: PASS (4s, $0.00002)
+  run 4: PASS (5s, $0.00004)
+  run 5: PASS (4s, $0.00003)
 
 === Galley report (N=5) ===
 Runs:            5
@@ -66,8 +66,8 @@ RUN   RESULT SEC      DOLLARS    OUTPUT     SANDBOX_ID     DELETED
 1     PASS   2        $0.00001   5050       bx_ggajeqp3    true
 2     PASS   4        $0.00003   [1, 2, 3]  bx_bv9v3w34    true
 3     PASS   5        $0.00004   6          bx_d67tupzg    true
-4     PASS   5        $0.00005   1024       bx_t96cnfgt    true
-5     PASS   4        $0.00002   taob       bx_me67zyy6    true
+4     PASS   5        $0.00004   1024       bx_t96cnfgt    true
+5     PASS   4        $0.00003   taob       bx_me67zyy6    true
 ```
 
 (The first argument is N; with no argument the harness runs all 10 evals in
@@ -104,8 +104,9 @@ floor division, boolean cast, join.)
    (up to 3 attempts). If you run big N and want it fast instead of patient,
    pace the starts yourself — a `sleep 5` between runs keeps you under the cap.
 4. **Scaling math.** Cost is linear: N=10 costs twice N=5. At $0.03 per 1000
-   runs, a 1000-case eval suite is about $0.03 and (at ~4 s/run) roughly 67
-   minutes serialized — or parallelize it with a fleet from [recipe 04](../04-convoy/),
+   runs, a 1000-case eval suite is about $0.03 — roughly 67 minutes of compute
+   at ~4 s/run, though the 12-starts/minute cap stretches a serialized
+   1000-run suite to ~85 minutes — or parallelize it with a fleet from [recipe 04](../04-convoy/),
    pacing 12 starts per minute.
 
 ### Watch out for

@@ -42,9 +42,24 @@ Each recipe is written like a recipe should be:
 - **Watch out for** — the gotchas we hit so you don't have to
 - **Leftovers** — how to clean up (delete the sandbox; the disk and the bill go with it)
 
+## Sandbox lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> Running: boat new (~3 s boot)
+    Running --> Running: exec / prompt / steer / host / push
+    Running --> Stopped: boat stop (snapshot kept 14 days)
+    Stopped --> Running: boat resume (disk restored)
+    Stopped --> [*]: boat delete (disk and bill go with it)
+    Running --> [*]: boat delete
+```
+
+**What each edge costs:** a **Running** sandbox bills machine time by the second (`boat usage <ID>` shows the running total). A **Stopped** sandbox bills **$0.00/hour** — but its disk is only kept **14 days** from the last stop unless you save it with `boat snapshot <ID> <NAME>`. Resume replays the latest snapshot; delete is permanent. Fork (`boat fork <ID>`) clones a stopped sandbox's snapshot into a fresh running one, billed as its own machine.
+
 ## What's inside
 
 - **[`boat_lite/`](boat_lite/)** — a ~150-line idiomatic Python facade over the boat CLI: `Sandbox("my-vm")` → `.exec()`, `.host()`, `.usage()`, context-manager cleanup, and `Sandbox.run_one_shot()` one-liners. Works today with zero extra auth.
+- **[`CHEATSHEET.md`](CHEATSHEET.md)** — every `boat` command that matters, on one page, organized by task.
 - **`proof/` folders** — real screenshots and captured outputs from the live runs, committed in each recipe.
 - **[`galley-test.sh`](galley-test.sh)** — a smoke runner for the suite.
 

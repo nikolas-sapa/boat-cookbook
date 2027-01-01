@@ -24,7 +24,7 @@
 
 ## Cost per serving (measured via `boat usage`)
 
-- **$0.00015 for 15 s** of a `default` (4 vCPU / 8 GB) machine — a twentieth of a cent.
+- **$0.00015 for 15 s** of a `default` (4 vCPU / 8 GB) machine — about 0.015 of a cent.
 
 ## Steps
 

@@ -37,12 +37,12 @@ All measured with `boat usage <ID> --json` on a real run:
 
 | State | Measured rate | Evidence |
 |---|---|---|
-| **Running**, default machine (x1 rate) | **$0.036 / hour** (`$0.00001`/s, `secondsPerDollar: 100000`) | 20 idle seconds: `$0.00006 → $0.00026` |
-| **Stopped** | **$0.00 / hour** | 30-second window while stopped: `$0.00001 → $0.00001`, `seconds: 1 → 1`, `"running": false` |
+| **Running**, default machine (x1 rate) | **$0.036 / hour** (`$0.00001`/s, `secondsPerDollar: 100000`) | `$0.00003 → $0.00024` over the 21 running seconds after resume, to the final reading |
+| **Stopped** | **$0.00 / hour** | 30-second window while stopped: `$0.00003 → $0.00003`, `seconds: 3 → 3`, `"running": false` |
 | **"Hibernated"** | n/a — there is no separate hibernate state | `boat stop` *is* the hibernation: $0/hour, data kept 14 days (per `boat stop --help`) |
-| Small machine, running (half rate, per `boat new --help`; documented, not measured) | $18.00 / hour | `--type small (2 vCPU, 4GB, half rate)` |
+| Small machine, running (half rate, per `boat new --help`; documented, not measured) | $0.018 / hour | `--type small (2 vCPU, 4GB, half rate)` |
 
-Cost of the whole recipe run: the original sandbox was billed **22 seconds = $0.00022** (`boat usage` after deletion), the fork lived ~25 s before deletion ≈ $0.00025 computed from its lifetime. **Total: under $0.001.**
+Cost of the whole recipe run: the original sandbox was billed **24 seconds = $0.00024** (`boat usage` after deletion), the fork lived ~25 s before deletion ≈ $0.00025 computed from its lifetime. **Total: under $0.001.**
 
 The long-voyage lesson in one line: park the ship between voyages. A sandbox
 stopped 23 hours a day costs **1/24th** of one left running — and the data is
@@ -63,7 +63,7 @@ end-to-end run of `long-voyage.sh` quoted in full at the bottom.
 
 ```sh
 boat new --name e-07-long-voyage --ttl 1800 --json
-# -> {"event":"created","id":"bx_s2489w46",...} {"event":"state","state":"ready",...}
+# -> {"event":"created","id":"bx_zjnmxx2v",...} {"event":"state","state":"ready",...}
 
 boat exec <ID> -- bash -c 'mkdir -p /home/user/voyage && \
   echo "logbook entry 1: set sail from Rhodes" > /home/user/voyage/logbook.txt && \
@@ -78,7 +78,7 @@ boat usage <ID> --json
 ```
 
 ```json
-{"billingMultiplier":1,"dollars":0.00001,"running":true,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":1,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:30:38.374Z"}
+{"billingMultiplier":1,"dollars":0.00002,"running":true,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":2,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:31:34.704Z"}
 ```
 
 **3. Stop the ship — `stop` also snapshots the disk, that's what resume and
@@ -101,8 +101,8 @@ boat usage <ID> --json   # after
 ```
 
 ```json
-{"billingMultiplier":1,"dollars":0.00001,"running":false,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":1,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:30:58.930Z"}
-{"billingMultiplier":1,"dollars":0.00001,"running":false,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":1,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:31:29.082Z"}
+{"billingMultiplier":1,"dollars":0.00003,"running":false,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":3,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:31:55.096Z"}
+{"billingMultiplier":1,"dollars":0.00003,"running":false,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":3,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:32:25.380Z"}
 ```
 
 The clock (`until`) moved 30 seconds; **`dollars` and `seconds` did not move at
@@ -123,7 +123,7 @@ of the file:**
 
 ```sh
 boat fork <ID> --json
-# -> {"id":"bx_6uuqd758","sandbox":{"name":"e-07-long-voyage fork",...}}
+# -> {"id":"bx_ejzcdjaa","sandbox":{"name":"e-07-long-voyage fork",...}}
 ```
 
 (The fork's create timestamps, name, and state can be checked with
@@ -177,24 +177,24 @@ boat delete <ID> --yes
 
 ```
 == 1. Cast off: create a sandbox with a data file on it
-sandbox: bx_s2489w46
+sandbox: bx_zjnmxx2v
 logbook entry 1: set sail from Rhodes
 
 == 2. Meter check while RUNNING (baseline)
-{"billingMultiplier":1,"dollars":0.00001,"running":true,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":1,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:30:38.374Z"}
+{"billingMultiplier":1,"dollars":0.00002,"running":true,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":2,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:31:34.704Z"}
 
 == 3. Stop it (this also snapshots the disk for resume/fork)
 
 == 4. Meter check while STOPPED — wait 30 s, compare
-{"billingMultiplier":1,"dollars":0.00001,"running":false,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":1,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:30:58.930Z"}
-{"billingMultiplier":1,"dollars":0.00001,"running":false,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":1,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:31:29.082Z"}
+{"billingMultiplier":1,"dollars":0.00003,"running":false,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":3,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:31:55.096Z"}
+{"billingMultiplier":1,"dollars":0.00003,"running":false,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":3,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:32:25.380Z"}
 (dollars and seconds must be identical across the 30 s gap)
 
 == 5. Resume — the file must have survived
 logbook entry 1: set sail from Rhodes
 
 == 6. Fork it — the fork gets a copy of the file
-fork: bx_6uuqd758
+fork: bx_ejzcdjaa
 logbook entry 1: set sail from Rhodes
 
 == 7. Independence: change the file on the FORK only
@@ -207,11 +207,11 @@ logbook entry 1: set sail from Rhodes
 {"code":"plan_required","status":403,"requiredPlanDollars":100,...}
 
 == 9. Abandon ship: delete everything
-{"operation":{"kind":"sandbox","status":"pending","targetId":"bx_6uuqd758"}}
-{"operation":{"kind":"sandbox","status":"pending","targetId":"bx_s2489w46"}}
+{"operation":{"kind":"sandbox","status":"pending","targetId":"bx_ejzcdjaa"}}
+{"operation":{"kind":"sandbox","status":"pending","targetId":"bx_zjnmxx2v"}}
 
 == Done. Final cost of the original sandbox:
-{"billingMultiplier":1,"dollars":0.00022,"running":false,"sandboxId":"bx_s2489w46","sandboxType":"default","seconds":22,"secondsPerDollar":100000,"since":"2027-01-01T08:30:36.516Z","until":"2027-01-01T08:31:51.622Z"}
+{"billingMultiplier":1,"dollars":0.00024,"running":false,"sandboxId":"bx_zjnmxx2v","sandboxType":"default","seconds":24,"secondsPerDollar":100000,"since":"2027-01-01T08:31:31.312Z","until":"2027-01-01T08:32:48.640Z"}
 ```
 
 ## The survival rules
@@ -254,5 +254,5 @@ ghost ships.
 ---
 
 *Tested live on 2027-01-01, Standard plan (`box_20`, gifted), CLI on this machine.
-Full lifecycle in one 75-second script; original sandbox billed $0.00022 for 22
+Full lifecycle in one 75-second script; original sandbox billed $0.00024 for 24
 running seconds, $0 while stopped — all measured, none estimated.*

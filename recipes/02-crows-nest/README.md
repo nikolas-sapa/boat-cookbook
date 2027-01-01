@@ -65,7 +65,7 @@ $ cd recipes/02-crows-nest && ./shoot.sh --keep
 ```
 
 The proof shots from that run are in [`shots/`](shots/) — `example.png`
-(87 KB), `wikipedia.png` (277 KB), `gnu.png` (7 KB), 368 KB total, all
+(87 KB), `wikipedia.png` (277 KB), `gnu.png` (7 KB), 375 KB total, all
 verified `PNG` magic bytes and non-empty.
 
 ### Edit the shot list
