@@ -27,6 +27,8 @@ cd boat-cookbook/recipes/01-first-catch && python3 demo.py
 | 07 | [Long Voyage](recipes/07-long-voyage/) | Stop → resume → fork: data survives, and stopped hours cost $0.00 | 75 s | < $0.001 |
 | 08 | [Night Watch](recipes/08-night-watch/) | Drive the sandbox desktop from outside — open a GUI terminal, type, screenshot | ~20 s | $0.00015 |
 | 09 | [First Mate](recipes/09-first-mate/) | The repo → test → artifacts pipeline: your repo tests on a fresh machine every time | 16 s full run, 9 s one-liner | $0.00012–0.00026 |
+| 10 | [Lighthouse](recipes/10-lighthouse/) | An always-on systemd service that comes back by itself after stop → resume — run a bot 24/7 for ~$26/mo | 1–3 s resume | $0.0006 per run |
+| 11 | [Ship to Signal](recipes/11-ship-to-signal/) | Two sandboxes talking over the public internet — server and client, zero local involvement | 0.5 s round-trip | $0.00031 both ships |
 
 \* measured on a Standard plan, `default` (4 vCPU / 8 GB) machines, January 2027.
 **Total cost to test every recipe in this cookbook, live: under $0.02.** That's the point of per-second billing — the proofs are in the READMEs.

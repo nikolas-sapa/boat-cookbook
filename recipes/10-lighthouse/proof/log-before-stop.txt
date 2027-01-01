@@ -1,0 +1,12 @@
+active
+7044
+0
+Fri 2027-01-01 09:05:38 UTC
+Fri 2027-01-01 09:05:38 UTC
+--- beacon log ---
+2027-01-01T09:05:38+00:00 beacon ok
+2027-01-01T09:05:48+00:00 beacon ok
+2027-01-01T09:05:58+00:00 beacon ok
+2027-01-01T09:06:08+00:00 beacon ok
+--- journal ---
+-- No entries --

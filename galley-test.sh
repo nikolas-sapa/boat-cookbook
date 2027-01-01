@@ -40,10 +40,10 @@ for r in 02-crows-nest 03-preview-deck 04-convoy 05-galley-economy; do
   fi
 done
 
-# --- 06+: recipes still being built by other cooks --------------------------
-for r in recipes/0[6-9]-*; do
+# --- 06+: live-tested recipes; the smoke run only spends money on 01 --------
+for r in recipes/0[6-9]-* recipes/1[0-9]-*; do
   [ -d "$r" ] || continue
-  line "$(basename "$r")" "testing in progress"
+  line "$(basename "$r")" "skipped (needs live run)"
 done
 
 echo

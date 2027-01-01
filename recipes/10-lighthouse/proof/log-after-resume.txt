@@ -1,0 +1,27 @@
+active
+7044
+0
+Fri 2027-01-01 09:05:38 UTC
+Fri 2027-01-01 09:05:38 UTC
+--- full beacon log (the LIGHTHOUSE, systemd service) ---
+2027-01-01T09:05:38+00:00 beacon ok
+2027-01-01T09:05:48+00:00 beacon ok
+2027-01-01T09:05:58+00:00 beacon ok
+2027-01-01T09:06:08+00:00 beacon ok
+2027-01-01T09:06:18+00:00 beacon ok
+2027-01-01T09:06:34+00:00 beacon ok
+2027-01-01T09:06:44+00:00 beacon ok
+--- full drifter log (hand-launched) ---
+2027-01-01T09:05:40+00:00 drifter adrift
+2027-01-01T09:05:50+00:00 drifter adrift
+2027-01-01T09:06:00+00:00 drifter adrift
+2027-01-01T09:06:10+00:00 drifter adrift
+2027-01-01T09:06:20+00:00 drifter adrift
+2027-01-01T09:06:34+00:00 drifter adrift
+2027-01-01T09:06:44+00:00 drifter adrift
+--- drifter process ---
+7050
+7821
+drifter ALIVE
+--- journal since resume ---
+-- No entries --
