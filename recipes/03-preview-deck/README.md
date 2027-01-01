@@ -15,7 +15,7 @@ prints measured time and cost.
 - The boat CLI — `curl -fsSL https://boat.dev/install | sh`
 - Python 3 locally (only to parse JSON); everything else runs on the sandbox
 
-## Prep time
+## Prep time (measured)
 
 Measured on a Standard plan, `default` machine (4 vCPU / 8 GB), January 2027:
 
@@ -31,7 +31,7 @@ No Next.js, no build step — a static page and `http.server` boot in about a
 second. If you must show a Next.js app, expect the `next build && next start`
 leg to add minutes; the `boat host` part below is identical.
 
-## Cost per serving
+## Cost per serving (measured)
 
 Measured with `boat usage <id> --json` on the test run:
 
@@ -158,6 +158,5 @@ whole cleanup. The screenshot in `shots/` is already on your machine.
 
 ---
 
-*Served and screenshotted on the account `nikolas.sapalidis@gmail.com`,
-Standard plan. Every number in this README is from the real run whose proof
-sits in [`shots/`](shots/).*
+*Served and screenshotted on a personal boat.dev account, Standard plan. Every
+number in this README is from the real run whose proof sits in [`shots/`](shots/).*

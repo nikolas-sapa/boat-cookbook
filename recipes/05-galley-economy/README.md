@@ -17,7 +17,7 @@
 - N=5 harness run: **24 s wall-clock**, 20 sandbox-seconds
 - Each run is fully serialized: one sandbox at a time, no rate-limit risk
 
-## Cost per serving (measured via `boat run` output)
+## Cost per serving (measured)
 
 Live N=5 run, each row is the exact `dollars` figure boat reported for that sandbox:
 
@@ -110,15 +110,22 @@ floor division, boolean cast, join.)
 
 ### Watch out for
 
-- **12 starts/minute cap** — the harness retries automatically; without it you
-  get silent empty summaries (this bit me: three of five runs came back with no
-  `summary` line at all, and the first version reported FAIL with blank fields
-  until the raw JSON was inspected and the 429 found).
-- **`boat run` exits 0 even on 429** — check the JSON events, not the exit code.
+- **12 starts/minute cap** — the harness detects `code=="rate_limited"` in the
+  raw JSON, cools down 60 s, and retries; without it you get runs with no
+  `summary` line at all (this bit me: three of five runs came back with no
+  summary until the raw JSON was inspected and the 429 found).
+- **Trust the JSON, not just the exit code** — during one harness run we saw a
+  429 arrive with no `summary` line, which a naive parser reports as a blank
+  result. A later controlled test (15 back-to-back `boat run --json` calls
+  against the rate limit) showed the current CLI exiting **1** with a clear
+  `{"code":"rate_limited"}` error, so the exit code is now trustworthy — but
+  defensive parsing of the JSON events is still the robust pattern, and the
+  docs (CI guide) make the exit-code contract explicit enough that the earlier
+  behavior was worth flagging rather than assuming.
 - **`--timeout 120`** stops a hung command at 120 s with exit code 124, so one
   bad eval can't burn an open-ended bill.
 
-## Leftovers (cleanup)
+## Leftovers
 
 `boat run` deletes the sandbox by itself — the `DELETED` column shows `true`
 for every row, 5/5. There is nothing to clean up after a normal run. A run

@@ -22,7 +22,7 @@
 Same three jobs, same prompts, same provider — the only difference is whether
 the jobs sail together or in single file.
 
-## Cost per serving (measured via `boat usage`)
+## Cost per serving (measured)
 
 - Parallel run: 54 sandbox-seconds across 3 `default` (4 vCPU / 8 GB) sandboxes = **$0.00054**
 - Sequential run: 62 sandbox-seconds across 3 sandboxes = **$0.00062**
@@ -101,7 +101,7 @@ about as long as the *slowest* job, not the sum of all of them.
 - **Name your fleet.** The `c-convoy-*` names make `boat list` easy to read —
   and `boat delete --label key=value` can sink a whole labeled fleet at once.
 
-## Leftovers (cleanup)
+## Leftovers
 
 The script deletes each sandbox as soon as its own job finishes, so a finished
 run leaves nothing behind. Verify, and sink anything that somehow made it to a

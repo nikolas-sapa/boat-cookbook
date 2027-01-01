@@ -14,15 +14,19 @@ boat.dev gives you full Ubuntu VMs ("sandboxes") for AI agents, billed by the se
 | 03 | [Preview Deck](recipes/03-preview-deck/) | A Next.js app on a public HTTPS URL in one command | 46 s | $0.00045 |
 | 04 | [Convoy](recipes/04-convoy/) | Three agent sandboxes sailing in parallel, one fleet command | 24 s (2.8× vs sequential) | $0.00054 |
 | 05 | [Galley Economy](recipes/05-galley-economy/) | A cost-aware eval harness — N runs, exact dollars, no surprises | 24 s for N=5 | $0.030 per 1,000 runs |
+| 06 | [Dry Dock](recipes/06-dry-dock/) | Docker build & run inside a sandbox — cold build 7.7 s, warm 1.4 s | ~90 s | $0.00083 |
+| 07 | [Long Voyage](recipes/07-long-voyage/) | Stop → resume → fork: data survives, and stopped hours cost $0.00 | 75 s | < $0.001 |
+| 08 | [Night Watch](recipes/08-night-watch/) | Drive the sandbox desktop from outside — open a GUI terminal, type, screenshot | ~20 s | $0.00015 |
+| 09 | [First Mate](recipes/09-first-mate/) | The repo → test → artifacts pipeline: your repo tests on a fresh machine every time | 16 s full run, 9 s one-liner | $0.00012–0.00026 |
 
 \* measured on a Standard plan, `default` (4 vCPU / 8 GB) machines, January 2027.
-Total cost to test every recipe in this cookbook, live: **under $0.01**.
+Total cost to test every recipe in this cookbook, live: **under $0.02**.
 
 ## Ingredients
 
 - A [boat.dev](https://boat.dev) account — `boat login` once
 - macOS, Linux or Windows with the CLI: `curl -fsSL https://boat.dev/install | sh`
-- Python 3.10+ (recipes 01, 05), Node 18+ (recipes 02, 03)
+- Python 3.10+ (recipes 01, 05, 09), Node 18+ (recipes 02, 03)
 
 ## How to read a recipe
 

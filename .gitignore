@@ -1,0 +1,13 @@
+# Git hygiene for the Ship's Cookbook
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment / secrets — never commit a signed-in state or credentials
+.env
+.env.*
+*.pem
+
+# Keep `shots/` tracked: proof artifacts are part of every recipe.

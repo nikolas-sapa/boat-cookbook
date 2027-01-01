@@ -16,7 +16,7 @@ cleans up after itself.
 - The `boat` CLI on your `PATH`: `curl -fsSL https://boat.dev/install | sh`
 - Python 3.10+ (standard library only — `boat-lite` has zero pip dependencies)
 
-## Prep time
+## Prep time (measured)
 
 Measured on this machine, Standard plan, `default` (4 vCPU / 8 GB) machine, 2027-01-01:
 
@@ -27,11 +27,11 @@ Measured on this machine, Standard plan, `default` (4 vCPU / 8 GB) machine, 2027
 | One-shot `boat run` (boot + run + delete) | ~4 s |
 | Whole demo, wall clock | **11.7 s** (`time python3 demo.py`) |
 
-## Cost per serving
+## Cost per serving (measured)
 
 Measured live via `boat usage` at the end of the demo run:
 
-- Sandbox driving demo: **$0.00005** for 5 s on a `default` machine (x1 rate) — i.e. `secondsPerDollar: 100000`, one second of a default machine is a hundredth of a millicent
+- Sandbox driving demo: **$0.00005** for 5 s on a `default` machine (x1 rate) — i.e. `secondsPerDollar: 100000`, one second of a default machine is one millicent
 - The one-shot adds another ~$0.00003 (its sandbox lives ~4 s)
 - **Total for the whole recipe: well under $0.0001.** Delete the sandbox and the meter stops; nothing keeps billing.
 

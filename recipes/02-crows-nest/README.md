@@ -16,7 +16,7 @@ then deletes the sandbox.
   screenshots happen entirely on the sandbox)
 - That's it. Chromium never touches your machine.
 
-## Prep time
+## Prep time (measured)
 
 Measured on a Standard plan, `default` machine (4 vCPU / 8 GB), January 2027:
 
@@ -28,7 +28,7 @@ Measured on a Standard plan, `default` machine (4 vCPU / 8 GB), January 2027:
 | Download + verify 3 PNGs | <1 s |
 | **Total local wall time** | **54 s** |
 
-## Cost per serving
+## Cost per serving (measured)
 
 Measured with `boat usage <id> --json` on the test run:
 
@@ -36,7 +36,7 @@ Measured with `boat usage <id> --json` on the test run:
 {"billingMultiplier":1,"dollars":0.00053,"running":true,"sandboxId":"bx_2ddetpbx","sandboxType":"default","seconds":53,"secondsPerDollar":100000}
 ```
 
-**$0.00053** for the whole run — about half a hundredth of a cent. If you
+**$0.00053** for the whole run — about a twentieth of a cent (0.05 cents). If you
 `--keep` the sandbox while you look at the shots, it keeps metering at
 $0.036/hour until you delete it.
 
@@ -138,6 +138,5 @@ nothing else to clean.
 
 ---
 
-*Screenshots taken on the account `nikolas.sapalidis@gmail.com`, Standard plan.
-Every number in this README is from the real run whose artifacts sit in
-[`shots/`](shots/).*
+*Screenshots taken on a personal boat.dev account, Standard plan. Every number
+in this README is from the real run whose artifacts sit in [`shots/`](shots/).*
