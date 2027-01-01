@@ -109,11 +109,24 @@ td.num{font-family:var(--mono);white-space:nowrap}
 .reveal.in{opacity:1;transform:translateY(24px)}
 .reveal.in{transform:none}
 
-/* ascii boat */
+/* ascii boats */
 .ascii{font-family:var(--mono);white-space:pre;line-height:1.15;letter-spacing:0}
-.hero-boat{color:var(--blue-2);font-size:12px;opacity:.95;margin:28px 0 0;animation:bob 4.5s ease-in-out infinite;transform-origin:50% 100%}
+.hero-boat{position:relative;color:var(--blue-2);font-size:14px;opacity:1;margin:28px 0 0;animation:bob 4.5s ease-in-out infinite;transform-origin:50% 100%}
+.cta-boat{position:relative;color:rgba(254,254,254,.9);font-size:14px;margin:0 auto 40px;width:max-content;animation:bob 5.5s ease-in-out infinite;transform-origin:50% 100%}
+.hero-boat pre,.cta-boat pre{margin:0}
+.hero-boat .fb,.cta-boat .fb{position:absolute;inset:0;opacity:0}
+.hero-boat .fa,.hero-boat .fb,.cta-boat .fa,.cta-boat .fb{animation:flut 1.1s steps(1,end) infinite}
+.hero-boat .fb,.cta-boat .fb{animation-delay:.55s}
+@keyframes flut{0%,49.9%{opacity:1}50%,100%{opacity:0}}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-.6deg)}60%{transform:translateY(2px) rotate(.5deg)}}
-.cta-boat{color:rgba(254,254,254,.85);font-size:14px;margin:0 auto 40px;text-align:center;animation:bob 5.5s ease-in-out infinite}
+/* tiny boat crossing the waves */
+.sea{position:relative}
+.sailor{position:absolute;left:-90px;bottom:2px;z-index:2;animation:sail-across 36s linear infinite}
+.sailor.right{left:auto;right:-90px;animation:sail-across-rev 44s linear infinite;animation-delay:-20s}
+.sailor pre{margin:0;color:var(--ocean);font-size:12px;animation:bob 3.2s ease-in-out infinite}
+.inverse .sailor pre{color:rgba(254,254,254,.8)}
+@keyframes sail-across{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 180px))}}
+@keyframes sail-across-rev{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 180px))}}
 
 /* waves divider */
 .waves{overflow:hidden;color:var(--blue-3);font-family:var(--mono);font-size:15px;line-height:1;padding-block:8px;user-select:none}
@@ -178,15 +191,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-solid" href="https://github.com/nikolas-sapa/boat-cookbook">Read the recipes</a>
         <a class="btn btn-ghost" href="#recipes">See the numbers</a>
       </div>
-      <pre class="ascii hero-boat" aria-hidden="true">                  ,
-                 /|
-                / |
-               /  |
-              /   |
-             /_____|
-    ##########|####|##########
-    #  ~  ~  ~  ~  ~  ~  ~  #
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
+      <div class="ascii hero-boat" aria-hidden="true">
+        <pre class="ascii fa">                 ,
+                 |\
+                 | \
+                 |  \
+                 |   \
+                 |    \
+                 |_____\
+                 |     |
+        __________|_____|__________
+        \  o  o  o  o  o  o  o   /
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
+        <pre class="ascii fb">                 ~
+                 |\
+                 | \
+                 |   \
+                 |    \
+                 |     \
+                 |______\
+                 |      |
+        __________|______|__________
+         \  o  o  o  o  o  o    /
+     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
+      </div>
     </div>
     <div class="term" aria-label="Simulated terminal">
       <div class="term-bar"><i></i><i></i><i></i></div>
@@ -204,10 +232,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div>
 
-<div class="waves" aria-hidden="true">
+<div class="sea">
+  <div class="sailor"><pre class="ascii">     |\
+     | \
+~~~~ |__\ ~~</pre></div>
+  <div class="waves" aria-hidden="true">
   <span>~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
   <span class="w2">~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
-</div>
+</div></div>
 
 <div class="marquee" aria-hidden="true"><span>MEASURED NOT ESTIMATED &middot; 11 RECIPES &middot; 3s BOOT &middot; $0.02 TOTAL BILL &middot; STOP = $0.00/H &middot; RESUME IN 3s &middot; MEASURED NOT ESTIMATED &middot; 11 RECIPES &middot; 3s BOOT &middot; $0.02 TOTAL BILL &middot; STOP = $0.00/H &middot; RESUME IN 3s &middot;</span></div>
 
@@ -266,23 +298,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<div class="waves" aria-hidden="true">
+<div class="sea">
+  <div class="sailor right"><pre class="ascii">       /|
+       / |
+  ~~ ~~|__|~~~~</pre></div>
+  <div class="waves" aria-hidden="true">
   <span>~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
   <span class="w2">~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
-</div>
+</div></div>
 
 <section class="cta">
   <div class="wrap">
-    <pre class="ascii cta-boat" aria-hidden="true">                          ,
-                         /|
-                        / |
-                       /  |
-                      /   |
-                     /    |
-                    /_____|
-     ################|####|################
-     #   ~   ~   ~   ~   ~   ~   ~   ~   ~ #
-  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
+    <div class="ascii cta-boat" aria-hidden="true">
+      <pre class="ascii fa">                     ,
+                     |\
+                     | \
+                     |  \
+                     |   \
+                     |    \
+                     |     \
+                     |______\
+                     |      |
+          ___________|______|___________
+          \  o  o  o  o  o  o  o  o   /
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
+      <pre class="ascii fb">                     ~
+                     |\
+                     | \
+                     |   \
+                     |    \
+                     |     \
+                     |______\
+                     |      |
+          ___________|______|___________
+           \  o  o  o  o  o  o  o   /
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
+    </div>
     <h2 class="reveal">Set sail.</h2>
     <p class="reveal">MIT licensed. Fork it, run it, steal the format.</p>
     <a class="btn btn-solid reveal" href="https://github.com/nikolas-sapa/boat-cookbook">github.com/nikolas-sapa/boat-cookbook</a>
