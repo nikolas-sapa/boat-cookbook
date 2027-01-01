@@ -1,9 +1,18 @@
 # 🛥️ The Ship's Cookbook
 
-> Recipes for the agent galley — tested live on [boat.dev](https://boat.dev).
-> Every recipe here was run on a real account. The boot times and costs below are measured, not estimated.
+![license](https://img.shields.io/badge/license-MIT-blue) ![recipes](https://img.shields.io/badge/recipes-9--live--tested-success) ![total test cost](https://img.shields.io/badge/total%20test%20cost-%240.02-informational)
 
-boat.dev gives you full Ubuntu VMs ("sandboxes") for AI agents, billed by the second. This cookbook is the thing the docs don't have yet: a set of **runnable, tested recipes** covering the moments every new user hits in their first week.
+> Recipes for the agent galley — tested live on [boat.dev](https://boat.dev).
+> Every recipe here was executed on a real account. The boot times and costs below are **measured, not estimated** — most to the ten-thousandth of a dollar.
+
+**boat.dev** gives you full Ubuntu VMs ("sandboxes") for AI agents, billed by the second. This cookbook is the thing its docs don't have yet: a set of **runnable, tested recipes** covering the moments every new user hits in their first week.
+
+```bash
+curl -fsSL https://boat.dev/install | sh   # install the CLI
+boat login                                  # sign in
+git clone https://github.com/nikolas-sapa/boat-cookbook
+cd boat-cookbook/recipes/01-first-catch && python3 demo.py
+```
 
 ## The recipes
 
@@ -20,13 +29,7 @@ boat.dev gives you full Ubuntu VMs ("sandboxes") for AI agents, billed by the se
 | 09 | [First Mate](recipes/09-first-mate/) | The repo → test → artifacts pipeline: your repo tests on a fresh machine every time | 16 s full run, 9 s one-liner | $0.00012–0.00026 |
 
 \* measured on a Standard plan, `default` (4 vCPU / 8 GB) machines, January 2027.
-Total cost to test every recipe in this cookbook, live: **under $0.02**.
-
-## Ingredients
-
-- A [boat.dev](https://boat.dev) account — `boat login` once
-- macOS, Linux or Windows with the CLI: `curl -fsSL https://boat.dev/install | sh`
-- Python 3.10+ (recipes 01, 05, 09), Node 18+ (recipes 02, 03)
+**Total cost to test every recipe in this cookbook, live: under $0.02.** That's the point of per-second billing — the proofs are in the READMEs.
 
 ## How to read a recipe
 
@@ -34,14 +37,23 @@ Each recipe is written like a recipe should be:
 
 - **Ingredients** — accounts, tools, plan requirements
 - **Prep time** — measured sandbox boot + run time
-- **Cost per serving** — measured with `boat usage`, to the tenth of a cent
-- **Steps** — copy-paste commands with expected output
+- **Cost per serving** — measured with `boat usage`, to the ten-thousandth of a dollar
+- **Steps** — copy-paste commands with *captured real output*
+- **Watch out for** — the gotchas we hit so you don't have to
 - **Leftovers** — how to clean up (delete the sandbox; the disk and the bill go with it)
+
+## What's inside
+
+- **[`boat_lite/`](boat_lite/)** — a ~150-line idiomatic Python facade over the boat CLI: `Sandbox("my-vm")` → `.exec()`, `.host()`, `.usage()`, context-manager cleanup, and `Sandbox.run_one_shot()` one-liners. Works today with zero extra auth.
+- **`proof/` folders** — real screenshots and captured outputs from the live runs, committed in each recipe.
+- **[`galley-test.sh`](galley-test.sh)** — a smoke runner for the suite.
 
 ## Why this exists
 
-The boat.dev engine is excellent — 2.9 s boots, 2.5× faster than E2B on StarSling's V8 benchmark, honest per-second billing. What's missing is the "show me it working for *my* stack" layer. This is that layer. Steal it.
+The boat.dev engine is excellent — ~3 s boots, 2.5× faster than E2B on StarSling's V8 benchmark, honest per-second billing. What's missing is the *"show me it working for my stack"* layer. This is that layer. MIT licensed — steal it.
+
+> **Not affiliated with boat.dev** — just a user who reads the docs, tests what he ships, and wrote down what he found.
 
 ---
 
-*Cooked by Nikolas Sapalidis — I use the product, I read the docs, I test what I ship.*
+*Cooked by [Nikolas Sapalidis](https://github.com/nikolas-sapa).*
