@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ship&rsquo;s Cookbook — recipes for the agent galley</title>
+<meta name="description" content="Live-tested recipes for boat.dev: boot sandboxes in seconds, screenshot the web, ship preview URLs, run evals, drive a GUI — every time and cost measured, not estimated.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230b1622'/%3E%3Cpath d='M16 6v14M16 24a7 7 0 0 1-7-7m7 7a7 7 0 0 0 7-7m-9-2h4M12 9a4 4 0 0 0 8 0' stroke='%23e0b357' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0b1622;          /* deep harbor night */
+    --ink-2:#0f1d2b;
+    --panel:#122335;
+    --line:rgba(214,196,153,.16);
+    --line-soft:rgba(214,196,153,.09);
+    --parchment:#eae4d3;    /* chart parchment */
+    --muted:#9aa8b4;
+    --brass:#e0b357;
+    --brass-dim:#b98f3e;
+    --sea:#8fd6c2;          /* sea glass */
+    --sea-dim:#5da893;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* faint chart graticule */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(rgba(214,196,153,.035) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(214,196,153,.035) 1px,transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 75%);
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 0%,transparent 75%);
+  }
+  a{color:var(--sea);text-decoration:none;border-bottom:1px solid rgba(143,214,194,.35);transition:border-color .15s,color .15s}
+  a:hover{color:#c2ecdf;border-bottom-color:#c2ecdf}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  /* ── header ─────────────────────────────── */
+  header{border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:baseline;justify-content:space-between;padding:20px 0}
+  .nav .brand{font-family:var(--serif);font-size:19px;color:var(--parchment);border:none;letter-spacing:.01em}
+  .nav .brand em{color:var(--brass);font-style:normal}
+  .nav-links{display:flex;gap:26px;font-size:13.5px;letter-spacing:.02em}
+  .nav-links a{color:var(--muted);border:none}
+  .nav-links a:hover{color:var(--parchment)}
+
+  /* ── hero ───────────────────────────────── */
+  .hero{padding:92px 0 72px;text-align:center}
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--brass);font-weight:600;
+  }
+  .rule{display:flex;align-items:center;gap:14px;justify-content:center;margin:22px auto;color:var(--brass-dim)}
+  .rule::before,.rule::after{content:"";height:1px;width:120px;background:linear-gradient(90deg,transparent,var(--line))}
+  .rule::after{background:linear-gradient(90deg,var(--line),transparent)}
+  h1{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(44px,7vw,76px);
+    line-height:1.04;letter-spacing:-.015em;
+    margin:10px 0 26px;
+  }
+  h1 .amp{color:var(--brass)}
+  .lede{
+    max-width:620px;margin:0 auto 40px;
+    font-size:18.5px;color:var(--muted);line-height:1.7;
+  }
+  .lede strong{color:var(--parchment);font-weight:500}
+  .terminal{
+    max-width:560px;margin:0 auto;text-align:left;
+    background:#081018;border:1px solid var(--line);border-radius:10px;
+    font-family:var(--mono);font-size:13.5px;line-height:2;
+    padding:18px 22px;color:#c9d4dd;
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+  }
+  .terminal .dots{display:flex;gap:7px;margin-bottom:10px}
+  .terminal .dots i{width:10px;height:10px;border-radius:50%;background:#1e3346}
+  .terminal .dots i:first-child{background:#2c4257}
+  .terminal b{color:var(--brass);font-weight:400}
+  .terminal .out{color:#5f7285}
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line-soft);border:1px solid var(--line-soft);
+    border-radius:12px;overflow:hidden;margin:56px 0 0;
+  }
+  .stat{background:var(--ink-2);padding:26px 14px}
+  .stat .n{font-family:var(--mono);font-size:26px;color:var(--sea);letter-spacing:-.02em}
+  .stat .l{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:7px}
+
+  /* ── sections ───────────────────────────── */
+  section{padding:76px 0}
+  section + section{border-top:1px solid var(--line-soft)}
+  .sec-head{margin-bottom:38px}
+  .sec-head .eyebrow{display:block;margin-bottom:12px}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,40px);letter-spacing:-.01em;line-height:1.15}
+  .sec-head p{color:var(--muted);max-width:640px;margin-top:14px;font-size:16px}
+
+  /* ── recipe table ───────────────────────── */
+  .tbl{width:100%;border-collapse:collapse;font-size:15px}
+  .tbl th{
+    text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--brass);font-weight:600;padding:0 16px 12px;border-bottom:1px solid var(--line);
+  }
+  .tbl td{padding:15px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  .tbl tr:hover td{background:rgba(224,179,87,.035)}
+  .tbl .no{font-family:var(--mono);color:var(--brass-dim);font-size:13px;white-space:nowrap;padding-top:17px}
+  .tbl .name{font-family:var(--serif);font-size:17px;white-space:nowrap}
+  .tbl .name a{color:var(--parchment);border:none}
+  .tbl .name a:hover{color:var(--sea)}
+  .tbl .desc{color:var(--muted);max-width:420px}
+  .tbl .num{font-family:var(--mono);font-size:13px;color:var(--sea-dim);white-space:nowrap;padding-top:17px}
+  .tbl .fresh td{color:#5c6b78;font-style:italic}
+  .tbl .fresh .no{color:#3d4c59}
+  .fresh-badge{
+    display:inline-block;font-style:normal;font-family:var(--sans);
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass-dim);
+    border:1px solid rgba(224,179,87,.3);border-radius:99px;padding:2px 9px;margin-left:8px;vertical-align:2px;
+  }
+  .tbl-note{font-size:12.5px;color:#6b7a86;margin-top:14px}
+  .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tbl code{font-family:var(--mono);font-size:13px;color:var(--parchment)}
+  @media (max-width:760px){
+    .tbl-wrap{margin:0 -24px;padding:0 24px}
+  }
+
+  /* ── proof gallery ──────────────────────── */
+  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  figure{margin:0}
+  figure.wide{grid-column:1 / -1}
+  .frame{
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    background:#081018;box-shadow:0 14px 40px rgba(0,0,0,.4);
+  }
+  .frame img{display:block;width:100%;height:auto}
+  figcaption{
+    display:flex;justify-content:space-between;gap:16px;align-items:baseline;
+    padding:12px 4px 0;font-size:13.5px;color:var(--muted);
+  }
+  figcaption .t{font-family:var(--serif);color:var(--parchment);font-size:15px}
+  figcaption .m{font-family:var(--mono);font-size:12px;color:var(--sea-dim);white-space:nowrap}
+
+  /* ── lifecycle ──────────────────────────── */
+  .lifecycle{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+  .stage{background:var(--ink-2);padding:24px 20px}
+  .stage .s-no{font-family:var(--mono);font-size:11px;color:var(--brass-dim);letter-spacing:.1em}
+  .stage h3{font-family:var(--serif);font-weight:500;font-size:19px;margin:8px 0 6px}
+  .stage p{font-size:13.5px;color:var(--muted);line-height:1.55}
+  .stage .m{font-family:var(--mono);font-size:12.5px;color:var(--sea);margin-top:10px;display:block}
+  .free{color:var(--sea)}
+
+  /* ── CTA ────────────────────────────────── */
+  .cta{text-align:center;padding:84px 0}
+  .cta h2{margin-bottom:16px}
+  .cta p{color:var(--muted);max-width:560px;margin:0 auto 34px}
+  .btn{
+    display:inline-block;font-size:15px;letter-spacing:.02em;
+    color:var(--ink);background:var(--brass);border:none;
+    padding:13px 28px;border-radius:8px;font-weight:600;
+    transition:background .15s,transform .15s;
+  }
+  .btn:hover{background:#eec46a;color:var(--ink);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--parchment);border:1px solid var(--line);margin-left:12px;font-weight:400}
+  .btn.ghost:hover{border-color:var(--brass-dim);color:var(--brass);transform:translateY(-1px)}
+
+  footer{border-top:1px solid var(--line-soft);padding:34px 0 44px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#6b7a86}
+  .foot a{color:var(--muted);border:none}
+  .foot a:hover{color:var(--parchment)}
+
+  @media (max-width:760px){
+    .hero{padding:64px 0 52px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:1fr}
+    .lifecycle{grid-template-columns:1fr}
+    section{padding:56px 0}
+    .tbl .desc{max-width:none}
+    .tbl{font-size:14px}
+    .tbl td,.tbl th{padding-left:8px;padding-right:8px}
+    .tbl .num{white-space:normal}
+    .btn.ghost{margin-left:0;margin-top:12px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">The Ship&rsquo;s <em>Cookbook</em></a>
+    <nav class="nav-links">
+      <a href="#recipes">Recipes</a>
+      <a href="#proof">Proof</a>
+      <a href="#costs">The bill</a>
+      <a href="https://github.com/nikolas-sapa/boat-cookbook">GitHub&nbsp;&nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO ─────────────────────────────── -->
+  <div class="wrap hero">
+    <span class="eyebrow">Recipes for the agent galley &middot; live-tested on boat.dev</span>
+    <div class="rule">&#9670;</div>
+    <h1>Every recipe measured<br>to the <span class="amp">ten-thousandth</span> of a dollar.</h1>
+    <p class="lede">
+      <strong>boat.dev</strong> boots full Ubuntu VMs for AI agents and bills them by the second.
+      This cookbook is the thing its docs don&rsquo;t have yet: nine runnable, live-tested
+      recipes covering the first week on board — with real boot times and real costs,
+      not estimates. Total bill for testing every recipe: <strong>under $0.02</strong>.
+    </p>
+    <div class="terminal">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div><b>$</b> curl -fsSL https://boat.dev/install | sh</div>
+      <div><b>$</b> boat login</div>
+      <div class="out">&hellip;and sail straight into recipe 01.</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">9</div><div class="l">recipes, live-tested</div></div>
+      <div class="stat"><div class="n">~3&thinsp;s</div><div class="l">sandbox boot</div></div>
+      <div class="stat"><div class="n">$0.00/hr</div><div class="l">while stopped</div></div>
+      <div class="stat"><div class="n">&lt;&thinsp;$0.02</div><div class="l">total test bill</div></div>
+    </div>
+  </div>
+
+  <!-- ── RECIPES ──────────────────────────── -->
+  <section id="recipes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The menu</span>
+        <h2>Eleven recipes, from first catch to first mate</h2>
+        <p>Each one is written like a recipe should be — ingredients, prep time, cost per serving,
+           copy-paste steps with captured real output, and the gotchas we hit so you don&rsquo;t have to.</p>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>No.</th><th>Recipe</th><th>What you&rsquo;ll cook</th><th>Prep time*</th><th>Cost / serving*</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="no">01</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/01-first-catch">First Catch</a></td>
+            <td class="desc"><code>boat-lite</code> — a Python sandbox in 6 lines, no union types to peel</td>
+            <td class="num">3.2 s boot, 0.4 s reuse</td>
+            <td class="num">&lt; $0.0001</td>
+          </tr>
+          <tr>
+            <td class="no">02</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/02-crows-nest">Crow&rsquo;s Nest</a></td>
+            <td class="desc">Playwright screenshots of any site, taken from a sandbox</td>
+            <td class="num">54 s</td>
+            <td class="num">$0.00053</td>
+          </tr>
+          <tr>
+            <td class="no">03</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/03-preview-deck">Preview Deck</a></td>
+            <td class="desc">A Next.js app on a public HTTPS URL in one command</td>
+            <td class="num">46 s</td>
+            <td class="num">$0.00045</td>
+          </tr>
+          <tr>
+            <td class="no">04</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/04-convoy">Convoy</a></td>
+            <td class="desc">Three agent sandboxes sailing in parallel, one fleet command</td>
+            <td class="num">24 s (2.8&times; vs sequential)</td>
+            <td class="num">$0.00054</td>
+          </tr>
+          <tr>
+            <td class="no">05</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/05-galley-economy">Galley Economy</a></td>
+            <td class="desc">A cost-aware eval harness — N runs, exact dollars, no surprises</td>
+            <td class="num">24 s for N=5</td>
+            <td class="num">$0.030 / 1,000 runs</td>
+          </tr>
+          <tr>
+            <td class="no">06</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/06-dry-dock">Dry Dock</a></td>
+            <td class="desc">Docker build &amp; run inside a sandbox — cold build 7.7 s, warm 1.4 s</td>
+            <td class="num">~90 s</td>
+            <td class="num">$0.00083</td>
+          </tr>
+          <tr>
+            <td class="no">07</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/07-long-voyage">Long Voyage</a></td>
+            <td class="desc">Stop &rarr; resume &rarr; fork: data survives, and stopped hours cost $0.00</td>
+            <td class="num">75 s</td>
+            <td class="num">&lt; $0.001</td>
+          </tr>
+          <tr>
+            <td class="no">08</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/08-night-watch">Night Watch</a></td>
+            <td class="desc">Drive the sandbox desktop from outside — open a GUI terminal, type, screenshot</td>
+            <td class="num">~20 s</td>
+            <td class="num">$0.00015</td>
+          </tr>
+          <tr>
+            <td class="no">09</td>
+            <td class="name"><a href="https://github.com/nikolas-sapa/boat-cookbook/tree/main/recipes/09-first-mate">First Mate</a></td>
+            <td class="desc">The repo &rarr; test &rarr; artifacts pipeline: your repo tests on a fresh machine every time</td>
+            <td class="num">16 s full, 9 s one-liner</td>
+            <td class="num">$0.00012&ndash;26</td>
+          </tr>
+          <tr class="fresh">
+            <td class="no">10</td>
+            <td class="name">On the stove<span class="fresh-badge">fresh from the galley</span></td>
+            <td class="desc">Still cooking — measured numbers to follow.</td>
+            <td class="num">&mdash;</td>
+            <td class="num">&mdash;</td>
+          </tr>
+          <tr class="fresh">
+            <td class="no">11</td>
+            <td class="name">On the stove<span class="fresh-badge">fresh from the galley</span></td>
+            <td class="desc">Still cooking — measured numbers to follow.</td>
+            <td class="num">&mdash;</td>
+            <td class="num">&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="tbl-note">* Measured on a Standard plan, <code>default</code> (4 vCPU / 8 GB) machines, January 2027.
+         Proofs live in each recipe&rsquo;s <code>proof/</code> folder in the repo.</p>
+    </div>
+  </section>
+
+  <!-- ── PROOF ────────────────────────────── -->
+  <section id="proof">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Proof, not promises</span>
+        <h2>Captured output from the live runs</h2>
+        <p>Every screenshot below came off a real sandbox during a real, billed run.
+           The raw PNGs are committed next to each recipe&rsquo;s README.</p>
+      </div>
+      <div class="gallery">
+        <figure>
+          <div class="frame"><img src="assets/crows-nest-wikipedia.png" alt="Screenshot of Wikipedia taken by headless Chromium inside a boat.dev sandbox" loading="lazy" width="1280" height="800"></div>
+          <figcaption>
+            <span class="t">Crow&rsquo;s Nest &mdash; Wikipedia, shot from inside the sandbox</span>
+            <span class="m">54 s &middot; $0.00053</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="assets/preview-deck.png" alt="The Preview Deck page served by a boat.dev sandbox on a public HTTPS URL" loading="lazy" width="1280" height="800"></div>
+          <figcaption>
+            <span class="t">Preview Deck &mdash; a public URL from one command</span>
+            <span class="m">46 s &middot; $0.00045</span>
+          </figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="frame"><img src="assets/night-watch.png" alt="The sandbox desktop with a GUI terminal opened and typed into by an agent via boat exec" loading="lazy" width="1920" height="1080"></div>
+          <figcaption>
+            <span class="t">Night Watch &mdash; an agent drove the GUI desktop: opened a terminal, typed, photographed the result</span>
+            <span class="m">~20 s &middot; $0.00015</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THE BILL ─────────────────────────── -->
+  <section id="costs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">The bill</span>
+        <h2>Per-second billing, per-ten-thousandth honesty</h2>
+        <p>Every figure below was read off <code>boat usage</code> at the end of a live run —
+           most to the fifth decimal place. Delete the sandbox and the meter stops; nothing keeps billing.</p>
+      </div>
+      <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr><th>Recipe</th><th>Measured run</th><th>Sandbox time</th><th>Measured cost</th><th>That is&hellip;</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="name">01 &middot; First Catch</td><td class="desc">boot + drive + sink</td><td class="num">~9 s</td><td class="num">&lt; $0.0001</td><td class="num">a millicent a second</td></tr>
+          <tr><td class="name">02 &middot; Crow&rsquo;s Nest</td><td class="desc">3 sites screenshot</td><td class="num">53 s</td><td class="num">$0.00053</td><td class="num">0.05 &cent;</td></tr>
+          <tr><td class="name">03 &middot; Preview Deck</td><td class="desc">serve + expose URL</td><td class="num">45 s</td><td class="num">$0.00045</td><td class="num">0.045 &cent;</td></tr>
+          <tr><td class="name">04 &middot; Convoy</td><td class="desc">3 sandboxes in parallel</td><td class="num">54 s &times; 3</td><td class="num">$0.00054</td><td class="num">0.054 &cent;</td></tr>
+          <tr><td class="name">05 &middot; Galley Economy</td><td class="desc">N=5 eval harness</td><td class="num">20 s</td><td class="num">$0.00015</td><td class="num">$0.030 / 1,000 runs</td></tr>
+          <tr><td class="name">06 &middot; Dry Dock</td><td class="desc">docker build + run + 200</td><td class="num">~83 s</td><td class="num">$0.00083</td><td class="num">0.083 &cent;</td></tr>
+          <tr><td class="name">07 &middot; Long Voyage</td><td class="desc">stop &rarr; resume &rarr; fork</td><td class="num">~75 s</td><td class="num">&lt; $0.001</td><td class="num">$0.00 while stopped</td></tr>
+          <tr><td class="name">08 &middot; Night Watch</td><td class="desc">drive the GUI desktop</td><td class="num">15 s</td><td class="num">$0.00015</td><td class="num">0.015 &cent;</td></tr>
+          <tr><td class="name">09 &middot; First Mate</td><td class="desc">repo &rarr; tests &rarr; artifacts</td><td class="num">12&ndash;26 s</td><td class="num">$0.00012&ndash;0.00026</td><td class="num">fractions of a cent</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="tbl-note">Total bill to live-test the whole cookbook: <strong style="color:var(--sea)">&lt; $0.02</strong>.
+         A stopped sandbox bills $0.00/hour; its disk is kept 14 days from the last stop.</p>
+    </div>
+  </section>
+
+  <!-- ── LIFECYCLE ────────────────────────── -->
+  <section id="lifecycle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Ship&rsquo;s log</span>
+        <h2>The sandbox lifecycle</h2>
+        <p>One machine, four states, and the one cost fact that matters most:
+           the harbour master charges nothing for the berth.</p>
+      </div>
+      <div class="lifecycle">
+        <div class="stage">
+          <span class="s-no">STATE 01</span>
+          <h3>Running</h3>
+          <p>Full Ubuntu VM, billed by the second. Exec, prompt, steer, host, push.</p>
+          <span class="m">$0.036/hr &middot; $0.00001/s</span>
+        </div>
+        <div class="stage">
+          <span class="s-no">STATE 02</span>
+          <h3>Stopped</h3>
+          <p><code>boat stop</code> snapshots the disk. Data stays aboard, meter reads zero.</p>
+          <span class="m free">$0.00/hr &middot; disk kept 14 days</span>
+        </div>
+        <div class="stage">
+          <span class="s-no">STATE 03</span>
+          <h3>Resumed / forked</h3>
+          <p><code>boat resume</code> replays the latest snapshot; <code>boat fork</code> clones it into a fresh ship.</p>
+          <span class="m">back on the meter, seconds later</span>
+        </div>
+        <div class="stage">
+          <span class="s-no">STATE 04</span>
+          <h3>Deleted</h3>
+          <p><code>boat delete</code> is permanent — the disk and the bill both walk off the boat.</p>
+          <span class="m free">$0.00, forever</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ──────────────────────────────── -->
+  <section class="cta">
+    <div class="wrap">
+      <span class="eyebrow">All clear below decks</span>
+      <h2 style="margin-top:14px">Steal the whole galley.</h2>
+      <p>MIT licensed. Nine tested scripts, the <code>boat-lite</code> Python facade,
+         a one-page command cheatsheet, and every raw proof artifact.</p>
+      <a class="btn" href="https://github.com/nikolas-sapa/boat-cookbook">Read the cookbook on GitHub</a>
+      <a class="btn ghost" href="https://github.com/nikolas-sapa/boat-cookbook/blob/main/CHEATSHEET.md">The cheatsheet &nearr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>by <a href="https://github.com/nikolas-sapa">Nikolas Sapalidis</a> &mdash; not affiliated with boat.dev</span>
+    <span>Measured on the water, not in a spreadsheet &middot; <a href="https://github.com/nikolas-sapa/boat-cookbook">source</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
