@@ -106,7 +106,33 @@ td.num{font-family:var(--mono);white-space:nowrap}
 
 /* reveal animation */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal.in{opacity:1;transform:translateY(24px)}
+.reveal.in{transform:none}
+
+/* ascii boat */
+.ascii{font-family:var(--mono);white-space:pre;line-height:1.15;letter-spacing:0}
+.hero-boat{color:var(--blue-2);font-size:12px;opacity:.95;margin:28px 0 0;animation:bob 4.5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-3px) rotate(-.6deg)}60%{transform:translateY(2px) rotate(.5deg)}}
+.cta-boat{color:rgba(254,254,254,.85);font-size:14px;margin:0 auto 40px;text-align:center;animation:bob 5.5s ease-in-out infinite}
+
+/* waves divider */
+.waves{overflow:hidden;color:var(--blue-3);font-family:var(--mono);font-size:15px;line-height:1;padding-block:8px;user-select:none}
+.waves span{display:inline-block;white-space:nowrap;animation:drift 38s linear infinite}
+.waves span:nth-child(2){animation-duration:56s;animation-direction:reverse;opacity:.55;color:var(--blue-2)}
+@keyframes drift{to{transform:translateX(-50%)}}
+.inverse .waves{color:rgba(254,254,254,.35)}
+.inverse .waves span:nth-child(2){color:rgba(254,254,254,.2)}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--blue-1);padding-block:14px}
+.marquee span{display:inline-block;white-space:nowrap;font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--ocean);animation:drift 30s linear infinite}
+
+/* gallery dither crossfade */
+.shot{position:relative}
+.shot .frame{position:relative;overflow:hidden;background:var(--blue-1)}
+.shot .frame img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shot img.full{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .35s var(--ease)}
+.shot:hover img.full,.shot:focus-within img.full{opacity:1}
 
 /* cta + footer */
 .cta{background:var(--ocean);color:var(--wash);text-align:center}
@@ -152,6 +178,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <a class="btn btn-solid" href="https://github.com/nikolas-sapa/boat-cookbook">Read the recipes</a>
         <a class="btn btn-ghost" href="#recipes">See the numbers</a>
       </div>
+      <pre class="ascii hero-boat" aria-hidden="true">                  ,
+                 /|
+                / |
+               /  |
+              /   |
+             /_____|
+    ##########|####|##########
+    #  ~  ~  ~  ~  ~  ~  ~  #
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
     </div>
     <div class="term" aria-label="Simulated terminal">
       <div class="term-bar"><i></i><i></i><i></i></div>
@@ -168,6 +203,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="stat reveal"><b>&lt;$0.02</b><span>total bill for every proof</span></div>
   </div>
 </div>
+
+<div class="waves" aria-hidden="true">
+  <span>~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
+  <span class="w2">~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
+</div>
+
+<div class="marquee" aria-hidden="true"><span>MEASURED NOT ESTIMATED &middot; 11 RECIPES &middot; 3s BOOT &middot; $0.02 TOTAL BILL &middot; STOP = $0.00/H &middot; RESUME IN 3s &middot; MEASURED NOT ESTIMATED &middot; 11 RECIPES &middot; 3s BOOT &middot; $0.02 TOTAL BILL &middot; STOP = $0.00/H &middot; RESUME IN 3s &middot;</span></div>
 
 <section id="recipes">
   <div class="wrap">
@@ -199,17 +241,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <h2 class="reveal">Proof, not promises</h2>
     <p class="cap reveal" style="margin-bottom:40px">Real screenshots from the live runs, committed in the repo.</p>
     <div class="gallery">
-      <figure class="shot reveal">
-        <img src="assets/night-watch.png" alt="The sandbox desktop with a terminal where a command was typed remotely" loading="lazy">
-        <figcaption><b>Night Watch &middot; $0.00015</b>Typed into the GUI terminal from outside via boat exec + xdotool.</figcaption>
+      <figure class="shot reveal" tabindex="0"><div class="frame"><img class="dith" src="assets/night-watch-dither.png" alt="Dithered view of the sandbox desktop with a terminal where a command was typed remotely" loading="lazy"><img class="full" src="assets/night-watch.png" alt="The sandbox desktop with a terminal where a command was typed remotely" loading="lazy"></div>
+        <figcaption><b>Night Watch &middot; $0.00015</b>Typed into the GUI terminal from outside via boat exec + xdotool. Hover to develop.</figcaption>
       </figure>
-      <figure class="shot reveal">
-        <img src="assets/crows-nest-wikipedia.png" alt="Wikipedia rendered from a screenshot taken inside a sandbox" loading="lazy">
-        <figcaption><b>Crow&rsquo;s Nest &middot; $0.00053</b>Playwright + Chromium inside the sandbox, three sites shot in one run.</figcaption>
+      <figure class="shot reveal" tabindex="0"><div class="frame"><img class="dith" src="assets/crows-nest-wikipedia-dither.png" alt="Dithered view of Wikipedia rendered from a screenshot taken inside a sandbox" loading="lazy"><img class="full" src="assets/crows-nest-wikipedia.png" alt="Wikipedia rendered from a screenshot taken inside a sandbox" loading="lazy"></div>
+        <figcaption><b>Crow&rsquo;s Nest &middot; $0.00053</b>Playwright + Chromium inside the sandbox, three sites shot in one run. Hover to develop.</figcaption>
       </figure>
-      <figure class="shot reveal">
-        <img src="assets/preview-deck.png" alt="A live public HTTPS URL serving a page from the sandbox" loading="lazy">
-        <figcaption><b>Preview Deck &middot; $0.00045</b>One command from file to a public HTTPS URL.</figcaption>
+      <figure class="shot reveal" tabindex="0"><div class="frame"><img class="dith" src="assets/preview-deck-dither.png" alt="Dithered view of a live public HTTPS URL serving a page from the sandbox" loading="lazy"><img class="full" src="assets/preview-deck.png" alt="A live public HTTPS URL serving a page from the sandbox" loading="lazy"></div>
+        <figcaption><b>Preview Deck &middot; $0.00045</b>One command from file to a public HTTPS URL. Hover to develop.</figcaption>
       </figure>
     </div>
   </div>
@@ -227,8 +266,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
+<div class="waves" aria-hidden="true">
+  <span>~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
+  <span class="w2">~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~~&nbsp;&nbsp;&nbsp;~~&nbsp;&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;~~~&nbsp;&nbsp;~~~~&nbsp;&nbsp;&nbsp;~~~~~&nbsp;&nbsp;&nbsp;~~~~~~&nbsp;&nbsp;&nbsp;</span>
+</div>
+
 <section class="cta">
   <div class="wrap">
+    <pre class="ascii cta-boat" aria-hidden="true">                          ,
+                         /|
+                        / |
+                       /  |
+                      /   |
+                     /    |
+                    /_____|
+     ################|####|################
+     #   ~   ~   ~   ~   ~   ~   ~   ~   ~ #
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</pre>
     <h2 class="reveal">Set sail.</h2>
     <p class="reveal">MIT licensed. Fork it, run it, steal the format.</p>
     <a class="btn btn-solid reveal" href="https://github.com/nikolas-sapa/boat-cookbook">github.com/nikolas-sapa/boat-cookbook</a>
